@@ -73,6 +73,17 @@ fi
 # -marionette erlaubt dem Python-Script, sich kurz anzudocken. Firefox gehört diesem Script nicht
 # (setsid), läuft also weiter, wenn das Script fertig ist.
 mkdir -p "$FIREFOX_PROFILE"
+
+# Eine noch laufende Firefox-Instanz mit diesem Profil beenden und alte Sperrdateien entfernen.
+# Sonst erscheint: "Firefox is already running, but is not responding".
+if pkill -f -- "-profile $FIREFOX_PROFILE" 2>/dev/null; then
+    for _ in $(seq 1 20); do
+        pgrep -f -- "-profile $FIREFOX_PROFILE" >/dev/null || break
+        sleep 0.5
+    done
+fi
+rm -f "$FIREFOX_PROFILE/lock" "$FIREFOX_PROFILE/.parentlock"
+
 setsid firefox -marionette -no-remote -profile "$FIREFOX_PROFILE" --new-window "$URL" >/dev/null 2>&1 &
 
 # --- Knopf klicken, zweites Fenster verschieben, danach beenden ---
