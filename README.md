@@ -7,7 +7,28 @@ Startet auf einem Linux-Rechner (X11) die Dart-Scorer-Seite <https://scorer.dart
 3. Sich kurz an Firefox andocken und den Knopf auf der Seite klicken (per Beschriftung oder CSS-Selektor, **nicht** per Pixelposition)
 4. Das dadurch geöffnete zweite Fenster auf den anderen Monitor verschieben und in den Vollbildmodus schalten
 
-## Installation
+## Client automatisch einrichten (Lubuntu/Ubuntu)
+
+```bash
+sudo apt install git
+git clone https://github.com/LxGanz/Darthelfer-Scorer-Startup.git ~/scorer-startup
+cd ~/scorer-startup
+bash setup-client.sh
+```
+
+Das Script (als normaler Benutzer starten, nicht mit `sudo`):
+
+1. prüft und installiert fehlende Pakete,
+2. entfernt Snap-Firefox, falls vorhanden, und installiert das .deb von Mozilla,
+3. legt die Python-Umgebung an,
+4. richtet Tastenkürzel ein und trägt den Autostart ein.
+
+Standardkürzel (Nummernblock, unabhängig vom NumLock): `KP_Divide` Herunterfahren, `KP_Multiply` Neustart (beide mit zenity-Rückfrage),
+`KP_Subtract` alle Firefox-Fenster beenden, `KP_Add` Scorer-Setup neu starten.
+Andere Kürzel pro Client in `config.local.env` setzen (z. B. `SHORTCUT_SHUTDOWN="Control+Alt+q"`) und `bash setup-client.sh` erneut starten.
+Den Namen einer Taste zeigt `xbindkeys --key`. Das Log des Setups liegt in `~/.cache/scorer-startup.log`.
+
+## Manuelle Installation
 
 ```bash
 sudo apt install xdotool x11-xserver-utils x11-utils xinput python3-venv

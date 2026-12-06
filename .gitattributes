@@ -1,1 +1,4 @@
-*.sh text eol=lf
+# Linux-Scripts immer mit LF-Zeilenenden, auch wenn unter Windows bearbeitet
+*.sh  text eol=lf
+*.py  text eol=lf
+*.env text eol=lf

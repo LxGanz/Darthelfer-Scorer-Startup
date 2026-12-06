@@ -84,6 +84,18 @@ if pkill -f -- "-profile $FIREFOX_PROFILE" 2>/dev/null; then
 fi
 rm -f "$FIREFOX_PROFILE/lock" "$FIREFOX_PROFILE/.parentlock"
 
+# Willkommens-, Standardbrowser- und Sitzungswiederherstellungs-Hinweise abschalten,
+# damit nur die gewünschte Seite geöffnet wird.
+cat > "$FIREFOX_PROFILE/user.js" <<'JS'
+user_pref("browser.aboutwelcome.enabled", false);
+user_pref("startup.homepage_welcome_url", "");
+user_pref("startup.homepage_welcome_url.additional", "");
+user_pref("browser.startup.homepage_override.mstone", "ignore");
+user_pref("browser.shell.checkDefaultBrowser", false);
+user_pref("browser.sessionstore.resume_from_crash", false);
+user_pref("datareporting.policy.dataSubmissionPolicyBypassNotification", true);
+JS
+
 setsid firefox -marionette -no-remote -profile "$FIREFOX_PROFILE" --new-window "$URL" >/dev/null 2>&1 &
 
 # --- Knopf klicken, zweites Fenster verschieben, danach beenden ---
